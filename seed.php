@@ -1,6 +1,7 @@
 <?php
 
 require __DIR__ . '/lib/bootstrap.php';
+require __DIR__ . '/lib/migrations.php';
 
 $dbPath = __DIR__ . '/db.sqlite';
 if (file_exists($dbPath)) {
@@ -9,6 +10,7 @@ if (file_exists($dbPath)) {
 
 $pdo = db();
 $pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
+apply_migrations($pdo, __DIR__ . '/migrations');
 
 $pdo->exec("
     INSERT INTO staff (email, name) VALUES
@@ -16,12 +18,15 @@ $pdo->exec("
 ");
 
 $stmt = $pdo->prepare('
-    INSERT INTO documents (title, body, created_by)
-    VALUES (?, ?, 1)
+    INSERT INTO documents (title, body, created_by, available_at, public_id)
+    VALUES (?, ?, 1, ?, ?)
 ');
+$publicId = generate_document_public_id($pdo, 'Q1 Kickoff Brief');
 $stmt->execute([
     'Q1 Kickoff Brief',
     "Welcome aboard.\n\nThis brief outlines the Q1 engagement scope, the working cadence, and where to find the shared assets. Replace this seed copy with whatever your project actually needs.",
+    storage_now(),
+    $publicId,
 ]);
 $docId = (int) $pdo->lastInsertId();
 
