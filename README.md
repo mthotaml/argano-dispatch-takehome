@@ -3,6 +3,8 @@
 A small internal document-sharing app. Your job is to extend it with three
 features that "customers" have been asking for.
 
+Demo link: [Loom walkthrough](https://www.loom.com/share/de3edff3cc004ed4a7eb7b1252f240ce)
+
 > **How to use this repo.** Fork or clone it into a repo of your own (private
 > is fine), do the work there, and send your interviewer a link to your fork
 > or a zip of your branch. The exercise prompt itself is MIT-licensed — see
